@@ -1,6 +1,6 @@
 # einvoice-validator-site
 
-Privates Repository der Website https://rechnungsprüfer.eu. Der Validator selbst (Engine,
+Repository der Website https://rechnungsprüfer.eu. Der Validator selbst (Engine,
 Regelwerke, WebAssembly-Einstieg `cmd/wasm`) ist Open Source und liegt im öffentlichen Repository
 [einvoice-validator](https://github.com/ExtremTechniker/einvoice-validator), hier eingebunden als
 Git-Submodul `validator/` (`rules` ist ein Symlink auf `validator/rules`).

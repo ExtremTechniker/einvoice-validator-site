@@ -48,11 +48,11 @@
     apply();
   });
 
-  // Language menu (<details class="lang-switch">): close it on a click
+  // Menus (language, "Mehr" in the navigation): close them on a click
   // elsewhere or on Escape. If the focus was inside a menu that closes, it
   // moves to the menu's button (summary) instead of getting lost.
-  function closeLangMenus(except) {
-    var menus = document.querySelectorAll("details.lang-switch[open]");
+  function closeMenus(except) {
+    var menus = document.querySelectorAll("details.lang-switch[open], details.nav-more[open]");
     for (var i = 0; i < menus.length; i++) {
       if (menus[i] === except) continue;
       var hadFocus = menus[i].contains(document.activeElement);
@@ -61,9 +61,9 @@
     }
   }
   document.addEventListener("click", function (e) {
-    closeLangMenus(e.target.closest && e.target.closest("details.lang-switch"));
+    closeMenus(e.target.closest && e.target.closest("details.lang-switch, details.nav-more"));
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeLangMenus(null);
+    if (e.key === "Escape") closeMenus(null);
   });
 })();
