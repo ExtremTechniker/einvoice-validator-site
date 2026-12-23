@@ -92,6 +92,11 @@ done
 zugferd=$(basename "$(ls -d "$validator"/rules/zugferd-*)" | sed 's/^zugferd-//')
 facturx=$(basename "$(ls -d "$validator"/rules/zugferd-*/ferd/Schema/*_EN16931)" | sed 's/.*Factur-X_\(.*\)_EN16931/\1/')
 [[ $zugferd =~ ^[0-9.]+$ && $facturx =~ ^[0-9.]+$ ]] || { echo "error: ZUGFeRD version of $validator/rules: '$zugferd', '$facturx'" >&2; exit 1; }
+# Lines that start with <!--before-2.6--> or <!--since-2.6--> are for older or
+# newer ZUGFeRD rules only: the notice about 2.6 goes away with the release.
+if [ "$(printf '%s\n' 2.6 "$zugferd" | sort -V | head -n1)" = 2.6 ]; then keep=since drop=before; else keep=before drop=since; fi
+find "$out" -type f -name '*.html' -print0 |
+  xargs -0 sed -i "/^ *<!--$drop-2\.6-->/d; s/^\( *\)<!--$keep-2\.6-->/\1/"
 find "$out" -type f \( -name '*.html' -o -name '*.js' -o -name '*.xml' -o -name '*.txt' \) -not -path "$out/lizenzen/*" -print0 |
   xargs -0 sed -i "s/__VERSION__/$version/g; s/__WASM_VERSION__/$wasm_hash/g; s/__DATE__/$date/g
     s/__ZUGFERD_VERSION__/$zugferd/g; s/__FACTURX_VERSION__/$facturx/g

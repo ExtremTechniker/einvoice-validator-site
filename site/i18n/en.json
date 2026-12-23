@@ -104,6 +104,7 @@
   "index.formats.title": "Supported formats",
   "index.formats.text": "The validator recognises format and profile from the syntax and the specification identifier (BT-24) and picks the matching rule set. Validation always has two stages: against the XML schema and against the business rules (Schematron).",
   "index.formats.zugferd_rules": "Rules: FeRD (AWV e.V.)",
+  "index.formats.zugferd26": "<strong>ZUGFeRD 2.6</strong> applies from 4 January 2027. From then on, the validator uses the new rules.",
   "index.formats.xr_rules": "Rules: KoSIT, configuration 3.0.2",
   "index.formats.en_rules": "Rules: CEN/TC 434 via KoSIT",
   "index.formats.zugferd1": "PDF/A-3 with embedded XML or plain XML (CII)",

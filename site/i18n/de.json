@@ -104,6 +104,7 @@
   "index.formats.title": "Unterstützte Formate",
   "index.formats.text": "Der Validator erkennt Format und Profil an der Syntax und der Spezifikationskennung (BT-24) und wählt das passende Regelwerk. Geprüft wird immer in zwei Stufen: gegen das XML-Schema und gegen die Geschäftsregeln (Schematron).",
   "index.formats.zugferd_rules": "Regelwerk: FeRD (AWV e.V.)",
+  "index.formats.zugferd26": "<strong>ZUGFeRD 2.6</strong> gilt ab dem 4. Januar 2027. Ab dann prüft der Validator nach den neuen Regeln.",
   "index.formats.xr_rules": "Regelwerk: KoSIT, Konfiguration 3.0.2",
   "index.formats.en_rules": "Regelwerk: CEN/TC 434 über KoSIT",
   "index.formats.zugferd1": "PDF/A-3 mit eingebetteter XML oder reine XML (CII)",

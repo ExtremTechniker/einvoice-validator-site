@@ -88,7 +88,7 @@
           "name": "Welche ZUGFeRD-Versionen werden geprüft?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ZUGFeRD 2.x und Factur-X 1.0x, geprüft mit dem Regelwerk ZUGFeRD __ZUGFERD_VERSION__ / Factur-X __FACTURX_VERSION__. ZUGFeRD 1.0 erfüllt die EN 16931 nicht und wird nicht unterstützt."
+            "text": "ZUGFeRD 2.x und Factur-X 1.x, geprüft mit dem Regelwerk ZUGFeRD __ZUGFERD_VERSION__ / Factur-X __FACTURX_VERSION__. ZUGFeRD 1.0 erfüllt die EN 16931 nicht und wird nicht unterstützt."
           }
         },
         {
@@ -159,6 +159,15 @@
   </ol>
   <p>Das Profil erkennt der Validator an der Spezifikationskennung (BT-24) und wählt das passende Regelwerk aus dem FeRD-Release ZUGFeRD&nbsp;__ZUGFERD_VERSION__ / Factur-X&nbsp;__FACTURX_VERSION__. Eine reine CII-XML ohne PDF lässt sich genauso prüfen. Der Ablauf entspricht dem <a href="/kosit-validator.html">KoSIT-Validator</a>, mit einem Prüfbericht im selben Format.</p>
 
+  <h2 id="zugferd-2-6">ZUGFeRD 2.6: gültig ab 4. Januar 2027</h2>
+  <p>FeRD hat ZUGFeRD&nbsp;2.6 (Factur-X&nbsp;1.10) im Dezember 2026 veröffentlicht. Die neue Version ist rückwärtskompatibel, und die Kennungen der Profile (BT-24) bleiben gleich: Wer heute gültige Rechnungen erstellt, muss in der Regel nichts ändern.</p>
+  <ul>
+    <li><strong>Profil EXTENDED:</strong> alter und neuer Preis für Preisänderungsrechnungen, effektiver Nettopreis, Preise und Beträge inklusive Umsatzsteuer.</li>
+    <li><strong>Etwas strenger:</strong> Bei Überweisung muss ein Konto angegeben sein (<a href="/fehlercodes/BR-50.html">BR-50</a>, <a href="/fehlercodes/BR-61.html">BR-61</a>). Steuerdatum (BT-7) und Steuerdatumscode (BT-8) schließen sich in der ganzen Rechnung aus (<a href="/fehlercodes/BR-CO-03.html">BR-CO-03</a>).</li>
+  </ul>
+  <!--before-2.6--><p>Bis zum Stichtag prüft der Validator nach der noch geltenden Version __ZUGFERD_VERSION__, danach nach ZUGFeRD&nbsp;2.6.</p>
+  <!--since-2.6--><p>Der Validator prüft bereits nach ZUGFeRD&nbsp;__ZUGFERD_VERSION__.</p>
+
   <h2>ZUGFeRD-Profile und E-Rechnungspflicht</h2>
   <p>Welches Profil eine Rechnung hat, steht in BT-24. Nicht jedes Profil reicht für die E-Rechnungspflicht:</p>
   <div class="table-wrap">
@@ -208,7 +217,7 @@
         </details>
         <details class="group py-5">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Welche ZUGFeRD-Versionen werden geprüft?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
-          <p class="mt-3 text-sm leading-relaxed">ZUGFeRD 2.x und Factur-X 1.0x, geprüft mit dem Regelwerk ZUGFeRD __ZUGFERD_VERSION__ / Factur-X __FACTURX_VERSION__. ZUGFeRD 1.0 erfüllt die EN 16931 nicht und wird nicht unterstützt.</p>
+          <p class="mt-3 text-sm leading-relaxed">ZUGFeRD 2.x und Factur-X 1.x, geprüft mit dem Regelwerk ZUGFeRD __ZUGFERD_VERSION__ / Factur-X __FACTURX_VERSION__. ZUGFeRD 1.0 erfüllt die EN 16931 nicht und wird nicht unterstützt.</p>
         </details>
         <details class="group py-5">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Kann ich auch Factur-X prüfen?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
