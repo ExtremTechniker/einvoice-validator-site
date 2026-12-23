@@ -7,9 +7,9 @@ Englische Fassung: https://xn--rechnungsprfer-qsb.eu/en/
 
 ## Kernaussagen
 
-- Formate: ZUGFeRD 2.5.2 / Factur-X 1.09.2 mit den Profilen MINIMUM, BASIC WL, BASIC, EN 16931 (COMFORT) und EXTENDED, als PDF/A-3 mit eingebetteter XML (factur-x.xml, zugferd-invoice.xml, xrechnung.xml) oder als reine CII-XML; XRechnung 3.0.2 in UBL 2.1 (Invoice, CreditNote) und UN/CEFACT CII D16B, inklusive XRechnung Extension; EN 16931 in UBL und CII.
+- Formate: ZUGFeRD __ZUGFERD_VERSION__ / Factur-X __FACTURX_VERSION__ mit den Profilen MINIMUM, BASIC WL, BASIC, EN 16931 (COMFORT) und EXTENDED, als PDF/A-3 mit eingebetteter XML (factur-x.xml, zugferd-invoice.xml, xrechnung.xml) oder als reine CII-XML; XRechnung 3.0.2 in UBL 2.1 (Invoice, CreditNote) und UN/CEFACT CII D16B, inklusive XRechnung Extension; EN 16931 in UBL und CII.
 - Nicht enthalten: Peppol BIS Billing (Regelwerk ohne freie Lizenz), ZUGFeRD 1.0 (nicht mehr gültig).
-- Regelwerke: unverändert aus den offiziellen Veröffentlichungen (FeRD-Release ZUGFeRD 2.5.2; KoSIT validator-configuration-xrechnung 3.0.2 mit den EN-16931-Schematron-Regeln des CEN/TC 434).
+- Regelwerke: unverändert aus den offiziellen Veröffentlichungen (FeRD-Release ZUGFeRD __ZUGFERD_VERSION__; KoSIT validator-configuration-xrechnung 3.0.2 mit den EN-16931-Schematron-Regeln des CEN/TC 434).
 - Ablauf wie beim KoSIT-Validator: Szenario anhand Syntax und Spezifikationskennung (BT-24) wählen, XML-Schema prüfen, Schematron prüfen, Prüfbericht (KoSIT-Format) mit Empfehlung „accept“ oder „reject“ erzeugen.
 - XRechnung-Viewer mit Expertenansicht: Rechnung und Quell-XML nebeneinander, beidseitig verknüpft (Feld → XML-Zeile mit BT-Nummer, deutschem Namen und Pfad; XML-Zeile → Feld), Fehler und Warnungen der Prüfung an XML-Zeile und Feld, Fehlercodes verlinkt; bei ZUGFeRD die eingebettete XML.
 - Datenschutz: Im Browser wird die Rechnung lokal geprüft; die Datei wird nicht übertragen. Keine Cookies, kein Tracking.

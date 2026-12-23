@@ -237,6 +237,11 @@
   drop.addEventListener("drop", (e) => { e.preventDefault(); handleFile(e.dataTransfer.files[0]); });
   window.addEventListener("dragover", (e) => e.preventDefault());
   window.addEventListener("drop", (e) => e.preventDefault());
+  // load the program once the page is there, unless the browser asks to save data
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    if (document.readyState === "complete") startWorker();
+    else window.addEventListener("load", startWorker, { once: true });
+  }
   for (const btn of document.querySelectorAll("[data-sample]")) {
     btn.addEventListener("click", async () => {
       startWorker();

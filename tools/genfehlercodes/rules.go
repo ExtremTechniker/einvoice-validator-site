@@ -183,8 +183,17 @@ func attr(t xml.StartElement, name string) string {
 
 func normSpace(s string) string { return strings.Join(strings.Fields(s), " ") }
 
+// zugferdDir finds the ZUGFeRD configuration (zugferd-<version>).
+func zugferdDir(fsys fs.FS) (string, error) {
+	dirs, err := fs.Glob(fsys, "zugferd-*")
+	if err != nil || len(dirs) != 1 {
+		return "", fmt.Errorf("rules: want one zugferd-* directory, have %v (%v)", dirs, err)
+	}
+	return dirs[0], nil
+}
+
 // ruleSet names the published rule set an XSLT file belongs to.
-func ruleSet(file string) (name, publisher string) {
+func ruleSet(file, zugferd string) (name, publisher string) {
 	base := path.Base(file)
 	switch {
 	case strings.HasPrefix(base, "EN16931-UBL"):
@@ -203,7 +212,7 @@ func ruleSet(file string) (name, publisher string) {
 		case "EN16931":
 			p = "EN 16931 (Comfort)"
 		}
-		return "ZUGFeRD 2.5.2 " + p, "FeRD"
+		return "ZUGFeRD " + zugferd + " " + p, "FeRD"
 	}
 	return base, ""
 }

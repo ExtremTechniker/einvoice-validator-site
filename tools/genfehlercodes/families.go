@@ -32,7 +32,7 @@ var groups = []*group{
 		match: regexp.MustCompile(`^BR-CO-`)},
 	{Slug: "umsatzsteuer", Title: "EN 16931: Umsatzsteuerkategorien",
 		Intro: "Regeln je Umsatzsteuerkategorie: S (Normalsatz), Z (Nullsatz), E (steuerbefreit), AE (Reverse Charge), K (innergemeinschaftliche Lieferung), G (Ausfuhr), O (nicht steuerbar), L und M (Kanaren, Ceuta und Melilla) sowie B (Split Payment, Italien).",
-		match: regexp.MustCompile(`^BR-(S|Z|E|AE|IC|G|O|AF|AG|B)-`)},
+		match: regexp.MustCompile(`^BR-(S|Z|E|AE|IC|G|O|AF|AG|IG|IP|B)-`)},
 	{Slug: "nachkommastellen", Title: "EN 16931: Nachkommastellen (BR-DEC)",
 		Intro: "Beträge dürfen höchstens zwei Nachkommastellen haben.",
 		match: regexp.MustCompile(`^BR-DEC-`)},
@@ -78,9 +78,12 @@ var vatCategory = map[string]struct{ Code, Name, Note string }{
 	"O":  {"O", "nicht steuerbar", "Kategorie O (Not subject to VAT, Services outside scope of tax) steht für Umsätze, die nicht der Umsatzsteuer unterliegen. Eine Rechnung mit Kategorie O darf keine anderen Kategorien enthalten und keine Umsatzsteuer-IDs."},
 	"AF": {"L", "IGIC (Kanarische Inseln)", "Kategorie L steht für die kanarische Steuer IGIC, die auf den Kanarischen Inseln an Stelle der Umsatzsteuer erhoben wird."},
 	"AG": {"M", "IPSI (Ceuta und Melilla)", "Kategorie M steht für die Steuer IPSI, die in Ceuta und Melilla an Stelle der Umsatzsteuer erhoben wird."},
+	// the same two categories in the ZUGFeRD rules since 2.6.0
+	"IG": {"L", "IGIC (Kanarische Inseln)", "Kategorie L steht für die kanarische Steuer IGIC, die auf den Kanarischen Inseln an Stelle der Umsatzsteuer erhoben wird."},
+	"IP": {"M", "IPSI (Ceuta und Melilla)", "Kategorie M steht für die Steuer IPSI, die in Ceuta und Melilla an Stelle der Umsatzsteuer erhoben wird."},
 }
 
-var vatRe = regexp.MustCompile(`^BR-(S|Z|E|AE|IC|G|O|AF|AG)-(\d+)$`)
+var vatRe = regexp.MustCompile(`^BR-(S|Z|E|AE|IC|G|O|AF|AG|IG|IP)-(\d+)$`)
 
 var where = map[int]struct{ obj, group, catBT, rateBT string }{
 	2: {"eine Rechnungsposition", "BG-25", "BT-151", "BT-152"},

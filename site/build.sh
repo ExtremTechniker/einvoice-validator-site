@@ -87,8 +87,14 @@ for sm in "$out"/sitemap-*.xml; do
   sed -i "/$(basename "$sm")/s|__DATE__|${d:-$date}|" "$out/sitemap.xml"
 done
 
-# Version placeholders: cache busting and the version shown on the page.
-find "$out" -type f \( -name '*.html' -o -name '*.js' -o -name '*.xml' \) -print0 |
-  xargs -0 sed -i "s/__VERSION__/$version/g; s/__WASM_VERSION__/$wasm_hash/g; s/__DATE__/$date/g"
+# Version placeholders: cache busting and the version shown on the page, and
+# the ZUGFeRD / Factur-X version of the rules in the submodule.
+zugferd=$(basename "$(ls -d "$validator"/rules/zugferd-*)" | sed 's/^zugferd-//')
+facturx=$(basename "$(ls -d "$validator"/rules/zugferd-*/ferd/Schema/*_EN16931)" | sed 's/.*Factur-X_\(.*\)_EN16931/\1/')
+[[ $zugferd =~ ^[0-9.]+$ && $facturx =~ ^[0-9.]+$ ]] || { echo "error: ZUGFeRD version of $validator/rules: '$zugferd', '$facturx'" >&2; exit 1; }
+find "$out" -type f \( -name '*.html' -o -name '*.js' -o -name '*.xml' -o -name '*.txt' \) -not -path "$out/lizenzen/*" -print0 |
+  xargs -0 sed -i "s/__VERSION__/$version/g; s/__WASM_VERSION__/$wasm_hash/g; s/__DATE__/$date/g
+    s/__ZUGFERD_VERSION__/$zugferd/g; s/__FACTURX_VERSION__/$facturx/g
+    s/__ZUGFERD_SHORT__/${zugferd%.*}/g; s/__FACTURX_SHORT__/${facturx%.*}/g"
 
 du -sh "$out" "$out/assets/validator.wasm.gz"

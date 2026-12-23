@@ -130,9 +130,15 @@ if (drop) {
     worker.postMessage({ type: "load" });
   }
 
-  // The validator (~5 MB) is loaded only when the first file is chosen,
-  // dropped or a sample is opened: visitors who only read the page download
-  // nothing. The installed app loads it at start (from its offline cache).
+  // The home page (data-lazy) loads the validator (~5 MB) only when the first
+  // file is chosen, dropped or a sample is opened: visitors who only read it
+  // download nothing. All other pages load it once the page itself is there,
+  // unless the browser asks to save data. The installed app loads it at start
+  // (from its offline cache).
+  if (!("lazy" in drop.dataset) && !(navigator.connection && navigator.connection.saveData)) {
+    if (document.readyState === "complete") startWorker();
+    else window.addEventListener("load", startWorker, { once: true });
+  }
 
   function options() {
     const o = { report: variant.value };

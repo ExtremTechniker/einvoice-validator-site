@@ -88,7 +88,7 @@
           "name": "Welche ZUGFeRD-Versionen werden geprüft?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ZUGFeRD 2.x und Factur-X 1.0x, geprüft mit dem Regelwerk ZUGFeRD 2.5.2 / Factur-X 1.09.2. ZUGFeRD 1.0 erfüllt die EN 16931 nicht und wird nicht unterstützt."
+            "text": "ZUGFeRD 2.x und Factur-X 1.0x, geprüft mit dem Regelwerk ZUGFeRD __ZUGFERD_VERSION__ / Factur-X __FACTURX_VERSION__. ZUGFeRD 1.0 erfüllt die EN 16931 nicht und wird nicht unterstützt."
           }
         },
         {
@@ -157,7 +157,7 @@
     <li><strong>XML-Schema:</strong> Stimmen Aufbau, Reihenfolge der Elemente und Datentypen mit dem Schema des Profils überein?</li>
     <li><strong>Geschäftsregeln (Schematron):</strong> Sind die Pflichtfelder vorhanden, gehen die Summen auf, passen Steuerkategorien und Codelisten?</li>
   </ol>
-  <p>Das Profil erkennt der Validator an der Spezifikationskennung (BT-24) und wählt das passende Regelwerk aus dem FeRD-Release ZUGFeRD&nbsp;2.5.2 / Factur-X&nbsp;1.09.2. Eine reine CII-XML ohne PDF lässt sich genauso prüfen. Der Ablauf entspricht dem <a href="/kosit-validator.html">KoSIT-Validator</a>, mit einem Prüfbericht im selben Format.</p>
+  <p>Das Profil erkennt der Validator an der Spezifikationskennung (BT-24) und wählt das passende Regelwerk aus dem FeRD-Release ZUGFeRD&nbsp;__ZUGFERD_VERSION__ / Factur-X&nbsp;__FACTURX_VERSION__. Eine reine CII-XML ohne PDF lässt sich genauso prüfen. Der Ablauf entspricht dem <a href="/kosit-validator.html">KoSIT-Validator</a>, mit einem Prüfbericht im selben Format.</p>
 
   <h2>ZUGFeRD-Profile und E-Rechnungspflicht</h2>
   <p>Welches Profil eine Rechnung hat, steht in BT-24. Nicht jedes Profil reicht für die E-Rechnungspflicht:</p>
@@ -208,7 +208,7 @@
         </details>
         <details class="group py-5">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Welche ZUGFeRD-Versionen werden geprüft?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
-          <p class="mt-3 text-sm leading-relaxed">ZUGFeRD 2.x und Factur-X 1.0x, geprüft mit dem Regelwerk ZUGFeRD 2.5.2 / Factur-X 1.09.2. ZUGFeRD 1.0 erfüllt die EN 16931 nicht und wird nicht unterstützt.</p>
+          <p class="mt-3 text-sm leading-relaxed">ZUGFeRD 2.x und Factur-X 1.0x, geprüft mit dem Regelwerk ZUGFeRD __ZUGFERD_VERSION__ / Factur-X __FACTURX_VERSION__. ZUGFeRD 1.0 erfüllt die EN 16931 nicht und wird nicht unterstützt.</p>
         </details>
         <details class="group py-5">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Kann ich auch Factur-X prüfen?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>

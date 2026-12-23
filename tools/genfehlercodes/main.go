@@ -97,11 +97,15 @@ func build(rulesFS, srcFS fs.FS) (*Site, error) {
 	if err != nil {
 		return nil, err
 	}
-	names, err := loadTermNames(rulesFS, "zugferd-2.5.2/fields.tsv")
+	zugferd, err := zugferdDir(rulesFS)
 	if err != nil {
 		return nil, err
 	}
-	fields, err := loadFields(rulesFS, "zugferd-2.5.2/fields.tsv")
+	names, err := loadTermNames(rulesFS, zugferd+"/fields.tsv")
+	if err != nil {
+		return nil, err
+	}
+	fields, err := loadFields(rulesFS, zugferd+"/fields.tsv")
 	if err != nil {
 		return nil, err
 	}
@@ -110,7 +114,7 @@ func build(rulesFS, srcFS fs.FS) (*Site, error) {
 	asserts := map[string][]assertion{}
 	scen := map[string]map[string]string{} // code -> scenario -> level
 	var scenOrder []string
-	for _, dir := range []string{"xrechnung-3.0.2", "zugferd-2.5.2"} {
+	for _, dir := range []string{"xrechnung-3.0.2", zugferd} {
 		sub, err := fs.Sub(rulesFS, dir)
 		if err != nil {
 			return nil, err
@@ -171,7 +175,7 @@ func build(rulesFS, srcFS fs.FS) (*Site, error) {
 					}
 				}
 			}
-			set, src := ruleSet(a.file)
+			set, src := ruleSet(a.file, strings.TrimPrefix(zugferd, "zugferd-"))
 			if !seenSet[set] {
 				seenSet[set] = true
 				r.Sets = append(r.Sets, set)
@@ -378,7 +382,7 @@ func build(rulesFS, srcFS fs.FS) (*Site, error) {
 // setRank orders the rule sets: national (KoSIT) and CEN rules before FeRD,
 // so the texts and contexts shown first are those of XRechnung / EN 16931.
 func setRank(file string) int {
-	_, src := ruleSet(file)
+	_, src := ruleSet(file, "")
 	switch src {
 	case "KoSIT":
 		return 0
@@ -514,10 +518,52 @@ func (s *Site) write(out string) error {
 		}
 		urls = append(urls, pageURL(r.Code))
 	}
+	if err := writeMoved(dir, s.Rules); err != nil {
+		return err
+	}
 	if err := writeTitles(filepath.Join(dir, "titel.json"), s.Rules); err != nil {
 		return err
 	}
 	return writeSitemap(filepath.Join(out, "sitemap-fehlercodes.xml"), urls)
+}
+
+// moved: codes of earlier rule sets whose rule has another code today.
+var moved = map[string]string{"BR-FXEXT-04": "BR-FXEXT-27", "BR-FXEXT-S08b": "BR-FXEXT-S-08b"}
+
+func init() { // IGIC and IPSI, renamed in ZUGFeRD 2.6.0
+	for _, n := range []string{"01", "08b", "08ini", "08rev"} {
+		moved["BR-FXEXT-AF-"+n] = "BR-FXEXT-IG-" + n
+		moved["BR-FXEXT-AG-"+n] = "BR-FXEXT-IP-" + n
+	}
+}
+
+// writeMoved keeps the addresses of codes that no longer exist: a page that
+// forwards to the rule's current code.
+func writeMoved(dir string, rules []*Rule) error {
+	have := map[string]bool{}
+	for _, r := range rules {
+		have[r.Code] = true
+	}
+	for old, code := range moved {
+		if have[old] || !have[code] {
+			continue
+		}
+		page := fmt.Sprintf(`<!doctype html>
+<html lang="de-DE">
+<head>
+<meta charset="utf-8">
+<title>%[1]s heißt jetzt %[2]s | rechnungsprüfer.eu</title>
+<link rel="canonical" href="%[3]s%[4]s">
+<meta http-equiv="refresh" content="0; url=%[4]s">
+</head>
+<body><p>Die Regel %[1]s heißt jetzt <a href="%[4]s">%[2]s</a>.</p></body>
+</html>
+`, old, code, baseURL, pageURL(code))
+		if err := os.WriteFile(filepath.Join(dir, old+".html"), []byte(page), 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // writeTitles writes {code: German title} for all rules; the XRechnung viewer
