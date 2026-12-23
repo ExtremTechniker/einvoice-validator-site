@@ -1,32 +1,23 @@
 name: Website
 
-# Builds site/ (static pages, Tailwind CSS, the validator as WebAssembly) and
-# deploys it to GitHub Pages. Custom domain: repository Settings → Pages
-# (source "GitHub Actions", domain rechnungsprüfer.eu = xn--rechnungsprfer-qsb.eu).
+# Tests and builds site/ (static pages, Tailwind CSS, the validator from the
+# submodule validator/ as WebAssembly) and deploys main to GitHub Pages.
+# Repository Settings → Pages: source "GitHub Actions", custom domain
+# rechnungsprüfer.eu = xn--rechnungsprfer-qsb.eu. Pages in a private
+# repository needs GitHub Pro.
 
 on:
   push:
     branches: [main]
-    paths:
-      - "site/**"
-      - "cmd/wasm/**"
-      - "tools/gensite/**"
-      - "internal/**"
-      - "rules/**"
-      - "tools/genfehlercodes/**"
-      - "go.mod"
-      - "go.sum"
-      - "testdata/valid-en16931.xml"
-      - "testdata/kosit/broken.xml"
-      - ".github/workflows/pages.yml"
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -34,11 +25,22 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # git describe for the version shown on the page
+          fetch-depth: 0 # commit dates for lastmod, git describe for the version
+          submodules: true
 
       - uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version-file: validator/go.mod
+          cache-dependency-path: validator/go.sum
+
+      - name: gofmt, go vet, go test
+        run: |
+          unformatted=$(gofmt -l tools)
+          if [ -n "$unformatted" ]; then
+            echo "::error::not gofmt-formatted:"; echo "$unformatted"; exit 1
+          fi
+          go vet ./...
+          go test ./...
 
       - name: Install Tailwind CLI
         working-directory: site
@@ -48,10 +50,12 @@ jobs:
         run: site/build.sh
 
       - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main'
         with:
           path: site/dist
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     permissions:

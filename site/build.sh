@@ -4,12 +4,25 @@
 # and other files from static/, one page per error code
 # (tools/genfehlercodes), Tailwind CSS, the validator as WebAssembly
 # (gzip-compressed), sample invoices and license texts.
-# Needs Go and Node (npm ci in site/ once). Used locally and by
+# Engine, rules, samples and license texts come from the public repository
+# einvoice-validator, the git submodule validator/.
+# Needs Go, Node (npm ci in site/ once) and the submodule
+# (git submodule update --init). Used locally and by
 # .github/workflows/pages.yml.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-version=${VERSION:-$(git describe --tags --always --dirty 2>/dev/null || echo dev)}
+validator=../validator
+if [ ! -f "$validator/go.mod" ]; then
+  echo "error: submodule validator/ is missing: git submodule update --init" >&2
+  exit 1
+fi
+
+# Version of the validator, compiled into the WebAssembly; and the version of
+# the website, shown on the pages and used for cache busting. The latter also
+# has the commit of this repository, so a change to the site alone counts.
+validator_version=${VALIDATOR_VERSION:-$(git -C "$validator" describe --tags --always --dirty 2>/dev/null || echo dev)}
+version=${VERSION:-$validator_version-site.$(git describe --always --dirty --exclude '*' 2>/dev/null || echo dev)}
 date=$(date -u +%Y-%m-%d)
 out=dist
 
@@ -22,20 +35,21 @@ echo "pages (i18n)"
 (cd .. && go run ./tools/gensite -site site -out "site/$out")
 
 echo "fehlercodes"
-(cd .. && go run ./tools/genfehlercodes -rules rules -src site/src/fehlercodes -out "site/$out")
+(cd .. && go run ./tools/genfehlercodes -rules validator/rules -src site/src/fehlercodes -out "site/$out")
 
-echo "wasm ($version)"
-GOOS=js GOARCH=wasm go build -trimpath -ldflags "-s -w -X main.version=$version" \
-  -o "$out/assets/validator.wasm" ../cmd/wasm
+echo "wasm ($validator_version)"
+wasm=$PWD/$out/assets/validator.wasm
+(cd "$validator" && GOOS=js GOARCH=wasm go build -trimpath \
+  -ldflags "-s -w -X main.version=$validator_version" -o "$wasm" ./cmd/wasm)
 gzip -9n "$out/assets/validator.wasm"
 cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" "$out/assets/"
 wasm_hash=$(sha256sum "$out/assets/validator.wasm.gz" | cut -c1-16)
 
 echo "samples, licenses"
 mkdir -p "$out/samples" "$out/lizenzen"
-cp ../testdata/valid-en16931.xml "$out/samples/rechnung-gueltig.xml"
-cp ../testdata/kosit/broken.xml "$out/samples/rechnung-fehlerhaft.xml"
-for f in LICENSE NOTICE THIRD_PARTY_LICENSES; do cp "../$f" "$out/lizenzen/$f.txt"; done
+cp "$validator/testdata/valid-en16931.xml" "$out/samples/rechnung-gueltig.xml"
+cp "$validator/testdata/kosit/broken.xml" "$out/samples/rechnung-fehlerhaft.xml"
+for f in LICENSE NOTICE THIRD_PARTY_LICENSES; do cp "$validator/$f" "$out/lizenzen/$f.txt"; done
 
 echo "css"
 npx --no-install tailwindcss -i src/site.css -o "$out/assets/site.css" --minify
@@ -59,7 +73,10 @@ for p in $(grep -oh '__DATE:[^_]*__' "${top[@]}" | sort -u); do
   sed -i "s|$p|$d|g" "${top[@]}"
 done
 # error code pages: rules, explanations and the generator
-rules_date=$(lastmod ../rules src/fehlercodes ../tools/genfehlercodes)
+rules_date=$( (
+  lastmod src/fehlercodes ../tools/genfehlercodes
+  git -C "$validator" log -1 --format=%cs -- rules
+) | sort | tail -n1)
 grep -rlF __RULES_DATE__ "$out" | xargs -r sed -i "s/__RULES_DATE__/$rules_date/g"
 
 # Sitemap index sitemap.xml over every sitemap-*.xml written above; each entry

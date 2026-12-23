@@ -1,0 +1,4 @@
+[submodule "validator"]
+	path = validator
+	url = https://github.com/ExtremTechniker/einvoice-validator.git
+	branch = main
