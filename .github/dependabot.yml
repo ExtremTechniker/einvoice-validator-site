@@ -1,8 +1,0 @@
-version: 2
-updates:
-  # New commits of the public validator (engine, rules): one pull request a day,
-  # merging it deploys the website with the new version.
-  - package-ecosystem: gitsubmodule
-    directory: /
-    schedule:
-      interval: daily

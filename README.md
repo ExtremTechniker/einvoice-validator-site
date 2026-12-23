@@ -9,13 +9,15 @@ Git-Submodul `validator/` (`rules` ist ein Symlink auf `validator/rules`).
 git clone --recurse-submodules git@github.com:ExtremTechniker/einvoice-validator-site.git
 ```
 
-**Neue Validator-Version auf die Website bringen:** Die Website baut immer den im Submodul
-festgehaltenen Commit. Dependabot öffnet täglich einen Pull Request, wenn es einen neuen gibt; der
-Merge veröffentlicht ihn. Von Hand:
+**Neue Validator-Version auf die Website bringen:** Das Submodul steht immer auf einem Release-Tag
+(`vX.Y.Z`), nie auf `main`; sonst bricht der Build ab. Der Workflow *Validator update* prüft täglich,
+ob es ein neues Release gibt, setzt das Submodul auf dessen Tag und startet Test, Build und
+Veröffentlichung. Sofort geht es unter Actions → *Validator update* → *Run workflow*, oder von Hand:
 
 ```sh
-git submodule update --remote validator
-git commit -am "Validator aktualisieren" && git push
+git -C validator fetch --tags
+git -C validator checkout vX.Y.Z
+git commit -m "Validator vX.Y.Z" validator && git push
 ```
 
 Beispielrechnungen und Lizenztexte der Website kommen ebenfalls aus dem Submodul. Die angezeigte

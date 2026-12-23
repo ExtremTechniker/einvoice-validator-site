@@ -28,6 +28,12 @@ jobs:
           fetch-depth: 0 # commit dates for lastmod, git describe for the version
           submodules: true
 
+      - name: Submodule validator/ is at a release tag
+        run: |
+          git -C validator fetch --quiet --tags origin
+          git -C validator describe --tags --exact-match --match 'v*' || {
+            echo "::error::validator/ is not at a release tag of einvoice-validator"; exit 1; }
+
       - uses: actions/setup-go@v7
         with:
           go-version-file: validator/go.mod

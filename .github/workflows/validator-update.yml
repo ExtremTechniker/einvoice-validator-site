@@ -1,0 +1,49 @@
+name: Validator update
+
+# Moves the submodule validator/ to the tag of the latest release of
+# einvoice-validator (never to main), commits that and starts the website
+# workflow, which tests, builds and deploys. Daily, or by hand with any tag.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag of einvoice-validator (empty: latest release)"
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: validator-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          submodules: true
+
+      - name: Move the submodule to the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag=${TAG:-$(gh api repos/ExtremTechniker/einvoice-validator/releases/latest --jq .tag_name)}
+          git -C validator fetch --quiet origin "refs/tags/$tag:refs/tags/$tag"
+          git -C validator checkout --quiet "refs/tags/$tag"
+          if git diff --quiet -- validator; then
+            echo "validator is already at $tag"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Validator $tag" -- validator
+          git push origin HEAD:main
+          # a push with the workflow token does not start other workflows
+          gh workflow run pages.yml --ref main
