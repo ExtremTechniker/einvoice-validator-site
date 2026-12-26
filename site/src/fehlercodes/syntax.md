@@ -159,6 +159,14 @@ Ein Zusatzdokument mit `ram:TypeCode` `916` darf nur einen eingebetteten Anhang 
 ---
 - Für jeden Anhang ein eigenes `ram:AdditionalReferencedDocument` anlegen.
 
+# UBL-CR-002
+UBLVersionID weglassen oder auf 2.1 setzen
+
+`cbc:UBLVersionID` nennt die Version der UBL-Syntax. Die EN 16931 braucht die Angabe nicht. Steht sie trotzdem in der Rechnung, soll der Wert `2.1` sein. Das ist eine Warnung.
+---
+- `cbc:UBLVersionID` weglassen oder genau `2.1` eintragen, nicht `2.0`, `2.2` oder `UBL 2.1`.
+- Nicht verwechseln mit der Spezifikationskennung `cbc:CustomizationID` (BT-24): Sie ist Pflicht (BR-01).
+
 # UBL-CR-001
 UBL-Erweiterungen (UBLExtensions) nicht vorgesehen
 

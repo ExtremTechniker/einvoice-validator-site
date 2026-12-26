@@ -58,11 +58,8 @@ func TestBuild(t *testing.T) {
 		t.Errorf("BR-CL-23 levels = %v", levels)
 	}
 
-	// Every rule outside ZUGFeRD EXTENDED has a German explanation (hand-written or template).
+	// Every rule has a German explanation (hand-written or template).
 	for _, r := range s.Rules {
-		if strings.HasPrefix(r.Code, "BR-FXEXT") {
-			continue
-		}
 		if strings.Contains(string(r.Explain), "Was sie verlangt, steht im Regeltext oben") {
 			t.Errorf("%s: no explanation", r.Code)
 		}
@@ -204,6 +201,36 @@ func TestStructuralPages(t *testing.T) {
 	}
 	if dup > 50 {
 		t.Errorf("%d structural pages repeat another page's text", dup)
+	}
+}
+
+func TestFXExt(t *testing.T) {
+	for code, want := range map[string]string{
+		"BR-FXEXT-G-08b":   "Bemessungsgrundlage weicht zu stark ab (Kategorie G",
+		"BR-FXEXT-S08b":    "Bemessungsgrundlage weicht zu stark ab (Kategorie S",
+		"BR-FXEXT-E-08rev": "mit Befreiungsgrund",
+		"BR-FXEXT-IG-01":   "Kategorie L", // ZUGFeRD 2.6
+		"BR-FXEXT-CO-32":   "Menge mal Preis",
+	} {
+		if c, ok := fxextContent(code); !ok || !strings.Contains(c.Title, want) {
+			t.Errorf("%s: %q, want %q", code, c.Title, want)
+		}
+	}
+	if _, ok := fxextContent("BR-FXEXT-NEU"); ok {
+		t.Error("unknown rule must fall back to the generic text")
+	}
+}
+
+func TestUBLPlace(t *testing.T) {
+	for path, want := range map[string]string{
+		"Delivery/DeliveryLocation/Address/CitySubdivisionName": "Lieferanschrift",
+		"DeliveryTerms":     "",
+		"PayeeParty/Person": "Zahlungsempfänger",
+	} {
+		name, _ := ublPlace(path)
+		if want == "" && name != "" || !strings.Contains(name, want) {
+			t.Errorf("%s: %q, want %q", path, name, want)
+		}
 	}
 }
 
