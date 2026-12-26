@@ -69,6 +69,11 @@ Prüfergebnis die Rechnungsdaten (`invoice.Read`, UBL und CII), `assets/viewer.j
 
 `og.png` entsteht aus `site/src/og.html` (Befehl steht in der Datei).
 
+Nach jedem Deploy meldet `pages.yml` die geänderten Seiten an [IndexNow](https://www.indexnow.org/)
+(Bing und andere). `build.sh` schreibt dafür mit `tools/indexnow` Prüfsummen der Seiteninhalte nach
+`indexnow.json`; verglichen wird mit der veröffentlichten Datei. Der Schlüssel ist die Datei
+`site/static/<schlüssel>.txt`; er ist öffentlich, kein Geheimnis.
+
 ### Sprachen und Texte (i18n)
 
 Die Seiten gibt es in mehreren Sprachen: Deutsch ist die Standardsprache unter `/`, jede
