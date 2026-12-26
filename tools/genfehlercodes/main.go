@@ -229,6 +229,9 @@ func build(rulesFS, srcFS fs.FS) (*Site, error) {
 			if c, ok = decContent(code, text); ok {
 				break
 			}
+			if c, ok = fxextContent(code); ok {
+				break
+			}
 			if c, ok = syntaxContent(code, text, contexts, tests, levels); ok {
 				break
 			}

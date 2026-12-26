@@ -281,11 +281,18 @@ func syntaxContent(code, text string, contexts, tests []string, levels map[strin
 		if camelRe.MatchString(el) {
 			el = strings.ReplaceAll(el, " ", "/")
 		}
+		place, instead := ublPlace(el)
+		if place != "" {
+			place = " Es gehört zu den Angaben über " + place + "."
+			instead = "- Wird die Information gebraucht, die Felder der EN 16931 an dieser Stelle verwenden: " + instead + ". Alles andere passt in eine Bemerkung (BT-22).\n"
+		} else {
+			instead = "- Wird die Information wirklich gebraucht, ein Feld der EN 16931 verwenden, etwa eine Bemerkung (BT-22) oder ein Zusatzdokument (BG-24).\n"
+		}
 		return content{
 			Title:   fmt.Sprintf("UBL-Element %s ist in EN 16931 nicht vorgesehen", el),
-			Explain: fmt.Sprintf("Die Rechnung enthält das UBL-Element `%s`. UBL 2.1 kennt dieses Element, die EN 16931 verwendet aber nur einen Teil von UBL. Was darin steht, gehört nicht zum Datenmodell der Norm und wird vom Empfänger in der Regel nicht verarbeitet.\n\n%s", el, severity),
+			Explain: fmt.Sprintf("Die Rechnung enthält das UBL-Element `%s`.%s UBL 2.1 kennt das Element, die EN 16931 verwendet aber nur einen Teil von UBL. Was darin steht, gehört nicht zum Datenmodell der Norm und wird vom Empfänger in der Regel nicht verarbeitet.\n\n%s", el, place, severity),
 			Fix: fmt.Sprintf("- Das Element `%s` beim Erzeugen der Rechnung weglassen. Oft schreibt die Software Felder aus einer allgemeinen UBL-Vorlage mit.\n", el) +
-				"- Wird die Information wirklich gebraucht, ein Feld der EN 16931 verwenden, etwa eine Bemerkung (BT-22) oder ein Zusatzdokument (BG-24).\n" +
+				instead +
 				"- Ist es nur eine Warnung und die Rechnung sonst in Ordnung, kann sie so verschickt werden.",
 		}, true
 	}
@@ -309,6 +316,9 @@ func syntaxContent(code, text string, contexts, tests []string, levels map[strin
 		}, true
 	}
 	if m := onceRe.FindStringSubmatch(text); m != nil {
+		if name := ublNames[m[1]]; syntax == "UBL" && name != "" {
+			m[1] = name
+		}
 		return content{
 			Title:   fmt.Sprintf("%s darf höchstens einmal vorkommen", m[1]),
 			Explain: fmt.Sprintf("In der %s-Darstellung der Rechnung darf %s nur einmal vorkommen.%s Die EN 16931 sieht für dieses Feld genau einen Wert vor; ein zweites Vorkommen könnte der Empfänger nicht eindeutig zuordnen.\n\n%s", syntax, quoteName(m[1]), loc, strings.Replace(severity, "Element entfernt ist", "doppelte Element entfernt ist", 1)),
