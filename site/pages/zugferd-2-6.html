@@ -1,0 +1,208 @@
+{{/* Nur Deutsch: „ZUGFeRD 2.6“ mit der Prüfoberfläche der Startseite. Quellen: Release-Meldung und Infopaket
+     des FeRD (08.12.2026), BMF-Schreiben vom 15.10.2026 (Rn. 17 bis 19), Vergleich der Schematron-Dateien. */}}
+<!doctype html>
+<html lang="{{.Lang.Code}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ZUGFeRD 2.6: Änderungen, Gültigkeit und was Sie tun müssen</title>
+<meta name="description" content="ZUGFeRD 2.6 (Factur-X 1.10) gilt ab 4. Januar 2027. Was sich gegenüber 2.5.2 ändert, welche Prüfregeln strenger werden und warum alte Rechnungen gültig bleiben.">
+<link rel="canonical" href="https://xn--rechnungsprfer-qsb.eu/zugferd-2-6.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="{{url "/manifest.webmanifest"}}">
+<meta name="apple-mobile-web-app-title" content="{{attr "common.short_name"}}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="rechnungsprüfer.eu">
+<meta property="og:url" content="https://xn--rechnungsprfer-qsb.eu/zugferd-2-6.html">
+<meta property="og:title" content="ZUGFeRD 2.6 gilt ab 4. Januar 2027: Was sich ändert">
+<meta property="og:description" content="Änderungen gegenüber 2.5.2, strengere Prüfregeln, neue Felder im Profil EXTENDED, mit den Quellen.">
+<meta property="og:image" content="https://xn--rechnungsprfer-qsb.eu/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/theme.js?v=__VERSION__"></script>
+<link rel="stylesheet" href="/assets/site.css?v=__VERSION__">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ZUGFeRD 2.6: Änderungen, Gültigkeit und was Sie tun müssen",
+      "url": "https://xn--rechnungsprfer-qsb.eu/zugferd-2-6.html",
+      "inLanguage": "de-DE",
+      "dateModified": "__DATE:zugferd-2-6.html__",
+      "description": "ZUGFeRD 2.6 (Factur-X 1.10) gilt ab 4. Januar 2027. Was sich gegenüber 2.5.2 ändert, welche Prüfregeln strenger werden und warum alte Rechnungen gültig bleiben.",
+      "isPartOf": {
+        "@id": "https://xn--rechnungsprfer-qsb.eu/#website"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Robert Hesselmann"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "rechnungsprüfer.eu",
+          "item": "https://xn--rechnungsprfer-qsb.eu/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ZUGFeRD 2.6",
+          "item": "https://xn--rechnungsprfer-qsb.eu/zugferd-2-6.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Ab wann gilt ZUGFeRD 2.6?", "acceptedAnswer": {"@type": "Answer", "text": "Ab dem 4. Januar 2027. Veröffentlicht haben es das FeRD und das französische FNFE am 8. Dezember 2026, in Frankreich unter dem Namen Factur-X 1.10."}},
+        {"@type": "Question", "name": "Sind Rechnungen nach ZUGFeRD 2.5 weiter gültig?", "acceptedAnswer": {"@type": "Answer", "text": "In der Regel ja. Die neue Version ist laut FeRD bis auf einige Codelisten und korrigierte Prüfregeln rückwärtskompatibel, und die Kennungen der Profile sind dieselben. Eine Rechnung sagt deshalb gar nicht, nach welcher Version sie erstellt wurde; geprüft wird mit der jeweils gültigen."}},
+        {"@type": "Question", "name": "Muss ich meine Rechnungssoftware aktualisieren?", "acceptedAnswer": {"@type": "Answer", "text": "Für den Versand meist nicht sofort, wenn Ihre Rechnungen heute gültig sind. Wichtiger ist der Empfang: Rechnungen im Profil EXTENDED können neue Felder enthalten, die ältere Software nicht kennt. Fragen Sie den Anbieter, ab wann er ZUGFeRD 2.6 unterstützt."}},
+        {"@type": "Question", "name": "Ist ZUGFeRD 2.6 für die E-Rechnungspflicht 2027 nötig?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Zulässig ist jede E-Rechnung nach der Norm EN 16931, bei ZUGFeRD ab Profil BASIC. Die Pflicht zum 1. Januar 2027 und die neue Version fallen nur zeitlich fast zusammen."}},
+        {"@type": "Question", "name": "Kann ich mit ZUGFeRD 2.6 Bruttopreise angeben?", "acceptedAnswer": {"@type": "Answer", "text": "Technisch ja, im Profil EXTENDED. Das FeRD rät für Deutschland aber dringend davon ab und verweist auf die Übergangsregelung des Bundesfinanzministeriums, die für bis Ende 2027 ausgestellte Rechnungen gilt."}},
+        {"@type": "Question", "name": "Wann kommt die nächste ZUGFeRD-Version?", "acceptedAnswer": {"@type": "Answer", "text": "Das FeRD plant sie für das Frühjahr 2027. Sie soll vollständig zur überarbeiteten Norm EN 16931-1:2026 passen."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="flex min-h-screen flex-col">
+{{template "header" .}}
+<main class="flex-1">
+<div class="container-page pt-12 sm:pt-16">
+<article class="prose-rule">
+  <p class="eyebrow">ZUGFeRD &amp; Factur-X</p>
+  <h1>ZUGFeRD 2.6: Was sich ab dem 4. Januar 2027 ändert</h1>
+  <p class="lead"><strong>ZUGFeRD&nbsp;2.6</strong>, in Frankreich Factur-X&nbsp;1.10, gilt ab dem 4.&nbsp;Januar 2027. Wer heute gültige ZUGFeRD-Rechnungen verschickt, muss in der Regel nichts umstellen: Die Profile und ihre Kennungen bleiben gleich. Neue Funktionen gibt es im Profil EXTENDED, und einzelne Prüfregeln finden mehr Fehler als bisher.</p>
+  <p><a href="#pruefen" class="btn-primary">ZUGFeRD-Rechnung prüfen</a></p>
+</article>
+</div>
+<div class="container-page py-12 sm:py-16">
+<article class="prose-rule">
+  <h2>ZUGFeRD 2.5.2 und 2.6 im Vergleich</h2>
+  <div class="overflow-x-auto">
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">ZUGFeRD 2.5.2</th><th scope="col">ZUGFeRD 2.6</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Factur-X-Version</th><td>1.09.2</td><td>1.10</td></tr>
+        <tr><th scope="row">Gültig ab</th><td>1. September 2026</td><td>4. Januar 2027</td></tr>
+        <tr><th scope="row">Technische Grundlage</th><td>UN/CEFACT CII D22B</td><td>UN/CEFACT CII D25A-1, abwärtskompatibel zu D16B</td></tr>
+        <tr><th scope="row">Profile</th><td>MINIMUM, BASIC&nbsp;WL, BASIC, EN&nbsp;16931, EXTENDED</td><td>unverändert, gleiche Kennungen (BT-24)</td></tr>
+        <tr><th scope="row">Preise inklusive Umsatzsteuer je Position</th><td>nein</td><td>im Profil EXTENDED, für Deutschland nicht empfohlen</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Diese Prüfregeln ändern sich</h2>
+  <p>Wir haben die Prüfdateien beider Versionen verglichen. Für das Profil EN&nbsp;16931 fallen vor allem diese Unterschiede auf:</p>
+  <ul>
+    <li><strong><a href="/fehlercodes/BR-50.html">BR-50</a> und <a href="/fehlercodes/BR-61.html">BR-61</a>:</strong> Bei Zahlung per Überweisung muss ein Konto angegeben sein. Bisher fiel nur ein leeres Konto auf, jetzt auch eines, das ganz fehlt.</li>
+    <li><strong><a href="/fehlercodes/BR-CO-03.html">BR-CO-03</a>:</strong> Das Datum der Steuerfälligkeit (BT-7) und der Code dafür (BT-8) schließen sich in der ganzen Rechnung aus, nicht mehr nur je Steuersatz.</li>
+    <li><strong><a href="/fehlercodes/BR-CO-25.html">BR-CO-25</a>, neu als Warnung:</strong> Ist noch ein Betrag zu zahlen, sollen das Fälligkeitsdatum (BT-9) oder Zahlungsbedingungen (BT-20) in der Rechnung stehen.</li>
+    <li><strong>Mengeneinheiten:</strong> Der Code (BT-130) darf im Schema höchstens drei Zeichen lang sein. Gebräuchliche Codes wie <code>H87</code>, <code>HUR</code> oder <code>C62</code> passen.</li>
+    <li><strong>Neue Namen:</strong> Die Regeln für die Steuern der Kanarischen Inseln (IGIC) sowie von Ceuta und Melilla (IPSI) heißen BR-IG und BR-IP statt BR-AF und BR-AG.</li>
+    <li><strong>Codelisten:</strong> Sie sind auf dem Stand, der seit dem 15.&nbsp;November 2026 gilt.</li>
+  </ul>
+  <p>Der häufigste Stolperstein dürfte die Überweisung ohne Konto sein. So steht die IBAN richtig in der Rechnung:</p>
+  <pre class="code"><code>&lt;ram:SpecifiedTradeSettlementPaymentMeans&gt;
+  &lt;ram:TypeCode&gt;58&lt;/ram:TypeCode&gt;
+  &lt;ram:PayeePartyCreditorFinancialAccount&gt;
+    &lt;ram:IBANID&gt;DE02120300000000202051&lt;/ram:IBANID&gt;
+  &lt;/ram:PayeePartyCreditorFinancialAccount&gt;
+&lt;/ram:SpecifiedTradeSettlementPaymentMeans&gt;</code></pre>
+
+  <h2>Neu im Profil EXTENDED</h2>
+  <ul>
+    <li><strong>Preisänderungen:</strong> Eine Position kann den alten und den neuen Preis nennen (BT-X-617, BT-X-618), etwa wenn nachträglich eine Differenz abgerechnet wird.</li>
+    <li><strong>Negative Einzelpreise</strong> sind für einige wenige komplexe Fälle zugelassen.</li>
+    <li><strong>Effektiver Nettopreis</strong> (BT-X-623) als zusätzliche Angabe.</li>
+    <li><strong>Preise und Beträge inklusive Umsatzsteuer</strong> je Position.</li>
+    <li><strong>Mehrere frühere Rechnungen</strong> je Position als Verweis.</li>
+  </ul>
+  <p>In den übrigen Profilen kommen keine solchen Felder hinzu.</p>
+
+  <h2>Bruttopreise: in Deutschland besser noch nicht</h2>
+  <p>Wer mit Bruttopreisen rechnet, etwa im Buchhandel mit seinen gebundenen Preisen, kennt das Problem: Die EN&nbsp;16931 rechnet vom Nettobetrag aus, dabei entstehen Rundungsdifferenzen. Die neuen Bruttofelder sind vor allem für Frankreich gedacht. Das FeRD empfiehlt dringend, sie in Deutschland nicht zu verwenden.</p>
+  <p>Stattdessen gilt eine Übergangsregelung (BMF-Schreiben vom 15.&nbsp;Oktober 2026, Randnummer&nbsp;19). Für Rechnungen auf Basis von Bruttopreisen, die bis zum 31.&nbsp;Dezember 2027 ausgestellt werden, beanstandet die Finanzverwaltung es nicht, wenn die XML keine Einzelpositionen enthält. Voraussetzungen:</p>
+  <ul>
+    <li>In der XML stehen die Summen der Entgelte je Steuersatz oder Steuerbefreiung, dazu Steuersatz und Steuerbetrag oder der Hinweis auf die Befreiung.</li>
+    <li>Eine lesbare, in die E-Rechnung eingebettete Anlage enthält die Leistungsbeschreibung mit den Einzelpositionen. Aus ihr ergeben sich die Summen.</li>
+    <li>Die XML weist eindeutig auf diese Anlage hin.</li>
+  </ul>
+
+  <h2>Was jetzt zu tun ist</h2>
+  <ol>
+    <li><strong>Empfang klären:</strong> den Softwareanbieter fragen, ab wann er Rechnungen nach ZUGFeRD&nbsp;2.6 einlesen kann.</li>
+    <li><strong>Eigene Rechnungen prüfen:</strong> Steht bei Überweisung immer eine IBAN in der XML? Gibt es ein Fälligkeitsdatum oder Zahlungsbedingungen?</li>
+    <li><strong>Prüfwerkzeuge aktualisieren:</strong> Wer Rechnungen automatisch prüft, braucht ab dem 4.&nbsp;Januar die neuen Prüfdateien und Codelisten.</li>
+    <li><strong>Regelcodes anpassen:</strong> Wer Meldungen wie BR-AF-… auswertet, ergänzt die neuen Namen.</li>
+  </ol>
+  <p>Nicht verwechseln: Die <a href="/e-rechnung-pflicht-2027.html">E-Rechnungspflicht 2027</a> beginnt schon am 1.&nbsp;Januar und hängt nicht an der ZUGFeRD-Version. Welches Format für wen passt, steht unter <a href="/xrechnung-oder-zugferd.html">XRechnung oder ZUGFeRD</a>.</p>
+
+  <h2>Prüft rechnungsprüfer.eu schon nach 2.6?</h2>
+  <!--before-2.6--><p>Noch nicht im Browser: Der <a href="/zugferd-validator.html">ZUGFeRD-Validator</a> prüft bis zum Stichtag nach der geltenden Version __ZUGFERD_VERSION__, danach nach 2.6.{{with .Releases.Pre}} Wer vorher testen will, nimmt die <a href="{{url "/"}}?version={{index . 0}}#integration">Vorabversion {{index . 0}}</a> mit den neuen Regeln (Docker, Helm oder Kommandozeile).{{end}}</p>
+  <!--since-2.6--><p>Ja. Der <a href="/zugferd-validator.html">ZUGFeRD-Validator</a> prüft nach ZUGFeRD&nbsp;__ZUGFERD_VERSION__, im Browser und ohne Upload.</p>
+
+  <p class="text-sm text-slate-500 dark:text-slate-400">Stand: 26.&nbsp;Dezember 2026. Quellen: <a href="https://www.ferd-net.de/aktuelles-veranstaltungen/aktuelles/news/zugferd-26-neues-release-bringt-die-e-rechnung-weiter-voran" rel="noopener">Release-Meldung des FeRD</a>, <a href="https://www.ferd-net.de/publikationen-produkte/publikationen/detailseite/zugferd-26-deutsch" rel="noopener">Infopaket ZUGFeRD&nbsp;2.6</a> (dort auch der Download), <a href="https://www.zdh.de/fileadmin/Oeffentlich/Steuern_und_Finanzen/Themen/E-Rechnung/20261015_BMF-Schreiben_E-Rechnung_final.pdf" rel="noopener">BMF-Schreiben vom 15.&nbsp;Oktober 2026</a> (PDF beim ZDH) und eigener Vergleich der Prüfdateien. Keine Steuerberatung.</p>
+</article>
+
+<section class="mt-16 border-t border-slate-200 pt-12 dark:border-slate-800" aria-labelledby="faq-title">
+  <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
+    <h2 id="faq-title" class="text-2xl font-bold tracking-tight">Fragen und Antworten</h2>
+    <div class="divide-y divide-slate-200 dark:divide-slate-800">
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Ab wann gilt ZUGFeRD 2.6?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm leading-relaxed">Ab dem 4. Januar 2027. Veröffentlicht haben es das FeRD und das französische FNFE am 8. Dezember 2026, in Frankreich unter dem Namen Factur-X 1.10.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Sind Rechnungen nach ZUGFeRD 2.5 weiter gültig?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm leading-relaxed">In der Regel ja. Die neue Version ist laut FeRD bis auf einige Codelisten und korrigierte Prüfregeln rückwärtskompatibel, und die Kennungen der Profile sind dieselben. Eine Rechnung sagt deshalb gar nicht, nach welcher Version sie erstellt wurde; geprüft wird mit der jeweils gültigen.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Muss ich meine Rechnungssoftware aktualisieren?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm leading-relaxed">Für den Versand meist nicht sofort, wenn Ihre Rechnungen heute gültig sind. Wichtiger ist der Empfang: Rechnungen im Profil EXTENDED können neue Felder enthalten, die ältere Software nicht kennt. Fragen Sie den Anbieter, ab wann er ZUGFeRD 2.6 unterstützt.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Ist ZUGFeRD 2.6 für die E-Rechnungspflicht 2027 nötig?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm leading-relaxed">Nein. Zulässig ist jede E-Rechnung nach der Norm EN 16931, bei ZUGFeRD ab Profil BASIC. Die Pflicht zum 1. Januar 2027 und die neue Version fallen nur zeitlich fast zusammen.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Kann ich mit ZUGFeRD 2.6 Bruttopreise angeben?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm leading-relaxed">Technisch ja, im Profil EXTENDED. Das FeRD rät für Deutschland aber dringend davon ab und verweist auf die Übergangsregelung des Bundesfinanzministeriums, die für bis Ende 2027 ausgestellte Rechnungen gilt.</p>
+        </details>
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white">Wann kommt die nächste ZUGFeRD-Version?<span aria-hidden="true" class="text-slate-400 transition-transform group-open:rotate-45">+</span></summary>
+          <p class="mt-3 text-sm leading-relaxed">Das FeRD plant sie für das Frühjahr 2027. Sie soll vollständig zur überarbeiteten Norm EN 16931-1:2026 passen.</p>
+        </details>
+    </div>
+  </div>
+</section>
+<p class="mt-12 text-xs text-slate-500 dark:text-slate-400">rechnungsprüfer.eu ist kein Angebot des FeRD. {{t "common.legal_note"}}</p>
+</div>
+<section id="pruefen" class="border-y border-slate-200 bg-slate-50 py-12 sm:py-16 dark:border-slate-800 dark:bg-slate-900/40" aria-labelledby="pruefen-title">
+  <div class="container-page">
+    <div class="max-w-2xl">
+      <h2 id="pruefen-title" class="section-title">ZUGFeRD-Rechnung kostenlos prüfen</h2>
+      <p class="mt-4 text-slate-600 dark:text-slate-400">Wählen Sie eine E-Rechnung aus oder ziehen Sie sie in das Feld: PDF (ZUGFeRD/Factur-X) oder XML (XRechnung, UBL, CII). Der Validator erkennt das Format selbst. Beim ersten Aufruf lädt der Browser das Prüfprogramm (ca. 5&nbsp;MB), danach läuft die Prüfung auf Ihrem Gerät; die Datei wird nicht gesendet.</p>
+    </div>
+    <div class="mt-10 grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+      {{template "validator" .}}
+  </div>
+</section>
+</main>
+{{template "footer" .}}
+<script src="/assets/i18n/{{.Lang.Code}}.js?v=__VERSION__" defer></script>
+<script src="/assets/app.js?v=__VERSION__" defer></script>
+</body>
+</html>

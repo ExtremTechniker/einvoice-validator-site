@@ -21,6 +21,7 @@
     { "file": "xrechnung-validator.html", "languages": ["de"], "sitemap": true },
     { "file": "kosit-validator.html", "languages": ["de"], "sitemap": true },
     { "file": "xrechnung-oder-zugferd.html", "languages": ["de"], "sitemap": true },
+    { "file": "zugferd-2-6.html", "languages": ["de"], "sitemap": true },
     { "file": "e-rechnung-pflicht-2027.html", "languages": ["de"], "sitemap": true },
     { "file": "e-rechnung-kleinunternehmer.html", "languages": ["de"], "sitemap": true },
     { "file": "e-rechnung-beispiel.html", "languages": ["de"], "sitemap": true }

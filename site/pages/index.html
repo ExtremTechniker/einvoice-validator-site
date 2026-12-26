@@ -224,7 +224,7 @@
         <!--before-2.6--><article class="card !border-brand-300 !bg-brand-50 dark:!border-brand-700 dark:!bg-brand-950/40">
         <!--before-2.6-->  <h3 class="text-lg font-semibold">ZUGFeRD 2.6 / Factur-X 1.10</h3>
         <!--before-2.6-->  <p class="mt-1 text-sm font-medium text-brand-700 dark:text-brand-300">{{t "index.formats.zf26_from"}}</p>
-        <!--before-2.6-->  <p class="mt-4 text-sm">{{t "index.formats.zf26_text"}}</p>
+        <!--before-2.6-->  <p class="mt-4 text-sm">{{t "index.formats.zf26_text"}}{{if eq .Lang.Code "de"}} <a href="/zugferd-2-6.html" class="font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300">Alle Änderungen in ZUGFeRD 2.6</a>{{end}}</p>
         <!--before-2.6-->  {{with .Releases.Pre}}<p class="mt-3 text-sm">{{t "index.formats.zf26_test"}}</p>
         <!--before-2.6-->  <a data-version-link="{{index . 0}}" href="{{url "/"}}?version={{index . 0}}#integration" class="mt-4 inline-block text-sm font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300">{{t "index.formats.zf26_link"}} {{index . 0}}</a>{{end}}
         <!--before-2.6--></article>
