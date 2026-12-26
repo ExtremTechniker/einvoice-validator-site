@@ -55,6 +55,31 @@ jobs:
       - name: Build
         run: site/build.sh
 
+      # The pages that differ from the published website, for IndexNow. A 404
+      # means nothing is published yet: report all. Any other error: report
+      # nothing, search engines still have the sitemap.
+      - name: Changed pages (IndexNow)
+        if: github.ref == 'refs/heads/main'
+        env:
+          BASE: https://xn--rechnungsprfer-qsb.eu
+        run: |
+          mkdir -p indexnow
+          status=$(curl -sS --retry 3 -o old.json -w '%{http_code}' "$BASE/indexnow.json?run=$GITHUB_RUN_ID" || true)
+          case $status in
+            200) ;;
+            404) rm -f old.json ;;
+            *) echo "::warning::indexnow.json: HTTP $status, nothing reported to IndexNow"; exit 0 ;;
+          esac
+          go run ./tools/indexnow -base "$BASE" -old old.json -payload indexnow/payload.json
+
+      - uses: actions/upload-artifact@v7
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: indexnow
+          path: indexnow
+          if-no-files-found: ignore
+          retention-days: 7
+
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'
         with:
@@ -73,3 +98,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: indexnow
+          path: .
+
+      # Bing and others fetch the changed pages sooner. A failure here does not
+      # undo the deployment, so it is only a warning.
+      - name: Report changed pages to IndexNow
+        run: |
+          payload=$(find . -name payload.json | head -n1)
+          [ -n "$payload" ] || { echo "no changed pages"; exit 0; }
+          key=$(jq -r .keyLocation "$payload")
+          curl -fsS --retry 10 --retry-delay 15 --retry-all-errors -o /dev/null "$key" &&
+            curl -sS --fail-with-body --retry 3 -w 'IndexNow: HTTP %{http_code}\n' \
+              -H 'Content-Type: application/json; charset=utf-8' --data-binary "@$payload" \
+              https://api.indexnow.org/indexnow ||
+            echo "::warning::IndexNow did not accept the changed pages"

@@ -107,4 +107,9 @@ find "$out" -type f \( -name '*.html' -o -name '*.js' -o -name '*.xml' -o -name 
     s/__ZUGFERD_VERSION__/$zugferd/g; s/__FACTURX_VERSION__/$facturx/g
     s/__ZUGFERD_SHORT__/${zugferd%.*}/g; s/__FACTURX_SHORT__/${facturx%.*}/g"
 
+# Checksums of the pages, published as indexnow.json: the next build compares
+# them to find the pages to report to IndexNow (see pages.yml).
+base=$(sed -n 's/.*"base_url": "\(.*\)".*/\1/p' i18n/config.json)
+(cd .. && go run ./tools/indexnow -dist "site/$out" -base "$base" -ignore "$version $validator_version $wasm_hash")
+
 du -sh "$out" "$out/assets/validator.wasm.gz"
