@@ -31,6 +31,58 @@ for (const tabs of document.querySelectorAll("[data-tabs]")) {
   });
 }
 
+// ---------- Version in the integration examples ----------
+// The examples show "latest"; <span data-ver="…"> marks the part that depends
+// on the version. Helm charts exist for releases only, so "main" is the
+// current chart with the image of main.
+const version = $("version");
+if (version) {
+  const repo = "https://github.com/ExtremTechniker/einvoice-validator/";
+  const parts = {
+    image: (v) => ":" + v,
+    go: (v, type) => "@" + (type === "latest" || type === "main" ? v : "v" + v),
+    helm: (v, type) => type === "latest" ? ""
+      : type === "main" ? " \\\n  --set image.tag=main --set image.pullPolicy=Always"
+        : " \\\n  --version " + v,
+  };
+  // The cards pick a kind of version, the select any single one.
+  const cards = [...document.querySelectorAll("button[data-release]")];
+  const show = () => {
+    const v = version.value;
+    const type = v === "latest" || v === "main" ? v : v.includes("-") ? "pre" : "stable";
+    for (const el of document.querySelectorAll("[data-ver]")) el.textContent = parts[el.dataset.ver](v, type);
+    for (const c of cards) c.setAttribute("aria-pressed", String(c.dataset.release === type));
+    const link = $("version-link");
+    link.href = repo + (type === "main" ? "commits/main" : type === "latest" ? "releases/latest" : "releases/tag/v" + v);
+    link.textContent = type === "main" ? t("ver.commits") : t("ver.notes", { version: version.selectedOptions[0].dataset.version || v });
+  };
+  version.addEventListener("change", show);
+  for (const c of cards) {
+    c.addEventListener("click", () => {
+      // keeps an older release picked in the select
+      if (c.getAttribute("aria-pressed") === "true") return;
+      version.value = c.dataset.version;
+      show();
+    });
+  }
+  // Links to a version: /?version=1.2.0-rc.2#integration; on this page
+  // without a reload, which would drop a checked invoice.
+  const pick = (v) => {
+    if ([...version.options].some((o) => o.value === v)) version.value = v;
+    show();
+  };
+  for (const a of document.querySelectorAll("a[data-version-link]")) {
+    a.addEventListener("click", (e) => {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      pick(a.dataset.versionLink);
+      $("integration").scrollIntoView();
+    });
+  }
+  pick(new URLSearchParams(location.search).get("version"));
+  $("version-picker").hidden = false;
+}
+
 // ---------- Validator ----------
 const drop = $("drop");
 if (drop) {

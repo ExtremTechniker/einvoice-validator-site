@@ -276,3 +276,13 @@ func sortedMatches(re *regexp.Regexp, s string) string {
 	slices.Sort(m)
 	return strings.Join(m, " ")
 }
+
+func TestParseReleases(t *testing.T) {
+	r := ParseReleases("v1.2.0-rc.2 v1.2.0-rc.1\nv1.1.1 v1.0.0 v1 test 1.0.0 v1.0.0<b>")
+	if !slices.Equal(r.Stable, []string{"1.1.1", "1.0.0"}) || !slices.Equal(r.Pre, []string{"1.2.0-rc.2", "1.2.0-rc.1"}) {
+		t.Errorf("ParseReleases = %+v", r)
+	}
+	if r.Latest() != "1.1.1" || (Releases{}).Latest() != "" {
+		t.Errorf("Latest = %q", r.Latest())
+	}
+}

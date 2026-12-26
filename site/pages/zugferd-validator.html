@@ -165,7 +165,7 @@
     <li><strong>Profil EXTENDED:</strong> alter und neuer Preis für Preisänderungsrechnungen, effektiver Nettopreis, Preise und Beträge inklusive Umsatzsteuer.</li>
     <li><strong>Etwas strenger:</strong> Bei Überweisung muss ein Konto angegeben sein (<a href="/fehlercodes/BR-50.html">BR-50</a>, <a href="/fehlercodes/BR-61.html">BR-61</a>). Steuerdatum (BT-7) und Steuerdatumscode (BT-8) schließen sich in der ganzen Rechnung aus (<a href="/fehlercodes/BR-CO-03.html">BR-CO-03</a>).</li>
   </ul>
-  <!--before-2.6--><p>Bis zum Stichtag prüft der Validator nach der noch geltenden Version __ZUGFERD_VERSION__, danach nach ZUGFeRD&nbsp;2.6.</p>
+  <!--before-2.6--><p>Bis zum Stichtag prüft der Validator nach der noch geltenden Version __ZUGFERD_VERSION__, danach nach ZUGFeRD&nbsp;2.6.{{with .Releases.Pre}} Testen können Sie schon jetzt mit der aktuellen <a href="{{url "/"}}?version={{index . 0}}#integration">Vorabversion {{index . 0}}</a> (Docker, Helm oder Kommandozeile).{{end}}</p>
   <!--since-2.6--><p>Der Validator prüft bereits nach ZUGFeRD&nbsp;__ZUGFERD_VERSION__.</p>
 
   <h2>ZUGFeRD-Profile und E-Rechnungspflicht</h2>
