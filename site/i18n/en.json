@@ -443,6 +443,7 @@
   "common.nav_zugferd": "ZUGFeRD validator",
   "common.nav_xrechnung": "XRechnung validator",
   "common.nav_vs": "XRechnung or ZUGFeRD",
+  "common.nav_pflicht": "German e-invoicing mandate 2027",
   "common.nav_ku": "E-invoicing for small businesses",
   "common.nav_beispiel": "E-invoice example",
   "common.site_nav": "Site sections",

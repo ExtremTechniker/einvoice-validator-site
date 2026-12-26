@@ -43,6 +43,7 @@ Die Leitweg-ID adressiert E-Rechnungen an öffentliche Auftraggeber in Deutschla
 - [XRechnung-Validator: Varianten (UBL, CII, Extension), typische BR-DE-Fehler, Prüfung im Browser](https://xn--rechnungsprfer-qsb.eu/xrechnung-validator.html)
 - [XRechnung oder ZUGFeRD: Unterschied, Vergleichstabelle, wann welches Format](https://xn--rechnungsprfer-qsb.eu/xrechnung-oder-zugferd.html)
 - [So sieht eine E-Rechnung aus: Beispielrechnung als XML und lesbar, Pflichtfelder mit BT-Nummern, XRechnung und ZUGFeRD erkennen](https://xn--rechnungsprfer-qsb.eu/e-rechnung-beispiel.html)
+- [E-Rechnungspflicht 2027: Fristen, Grenze von 800.000 Euro Vorjahresumsatz, Leistungen aus 2026 (sonstige Rechnung bis 30.6.2027), Ausnahmen, Folgen](https://xn--rechnungsprfer-qsb.eu/e-rechnung-pflicht-2027.html)
 - [E-Rechnung für Kleinunternehmer: Empfangspflicht seit 2025, keine Ausstellungspflicht (§ 34a UStDV), E-Mail-Postfach genügt, kostenlos lesen, prüfen und aufbewahren](https://xn--rechnungsprfer-qsb.eu/e-rechnung-kleinunternehmer.html)
 - [Fehlercodes erklärt](https://xn--rechnungsprfer-qsb.eu/fehlercodes/)
 - [Leitweg-ID: Aufbau, Prüfziffer (ISO/IEC 7064 MOD 97-10), Kennzahlen der Länder, Feld BT-10, Prüfer im Browser](https://xn--rechnungsprfer-qsb.eu/leitweg-id.html)
