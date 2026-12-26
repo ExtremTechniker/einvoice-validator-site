@@ -20,6 +20,7 @@
     { "file": "zugferd-validator.html", "languages": ["de"], "sitemap": true },
     { "file": "xrechnung-validator.html", "languages": ["de"], "sitemap": true },
     { "file": "xrechnung-oder-zugferd.html", "languages": ["de"], "sitemap": true },
+    { "file": "e-rechnung-pflicht-2027.html", "languages": ["de"], "sitemap": true },
     { "file": "e-rechnung-kleinunternehmer.html", "languages": ["de"], "sitemap": true },
     { "file": "e-rechnung-beispiel.html", "languages": ["de"], "sitemap": true }
   ],
