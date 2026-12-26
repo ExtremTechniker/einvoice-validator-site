@@ -187,11 +187,11 @@
         <h2 id="formate-title" class="section-title">{{t "index.formats.title"}}</h2>
         <p class="mt-4 text-slate-600 dark:text-slate-400">{{t "index.formats.text"}}</p>
       </div>
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <!--before-2.6--><div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <!--since-2.6--><div class="mt-10 grid gap-6 md:grid-cols-3">
         <article class="card">
           <h3 class="text-lg font-semibold">ZUGFeRD __ZUGFERD_SHORT__ / Factur-X __FACTURX_SHORT__</h3>
           <p class="mt-1 text-sm text-slate-500">{{t "index.formats.zugferd_rules"}}</p>
-          <!--before-2.6--><p class="mt-3 rounded-lg bg-brand-50 px-3 py-2 text-sm text-brand-700 dark:bg-brand-950/40 dark:text-brand-300">{{t "index.formats.zugferd26"}}</p>
           <ul class="mt-4 space-y-2 text-sm">
             <li class="flex gap-2"><span class="text-emerald-600">✓</span> {{t "index.formats.zugferd1"}}</li>
             <li class="flex gap-2"><span class="text-emerald-600">✓</span> EN 16931 (COMFORT), EXTENDED</li>
@@ -221,6 +221,13 @@
             <li class="flex gap-2"><span class="text-slate-400">–</span> {{t "index.formats.en4"}}</li>
           </ul>
         </article>
+        <!--before-2.6--><article class="card !border-brand-300 !bg-brand-50 dark:!border-brand-700 dark:!bg-brand-950/40">
+        <!--before-2.6-->  <h3 class="text-lg font-semibold">ZUGFeRD 2.6 / Factur-X 1.10</h3>
+        <!--before-2.6-->  <p class="mt-1 text-sm font-medium text-brand-700 dark:text-brand-300">{{t "index.formats.zf26_from"}}</p>
+        <!--before-2.6-->  <p class="mt-4 text-sm">{{t "index.formats.zf26_text"}}</p>
+        <!--before-2.6-->  {{with .Releases.Pre}}<p class="mt-3 text-sm">{{t "index.formats.zf26_test"}}</p>
+        <!--before-2.6-->  <a data-version-link="{{index . 0}}" href="{{url "/"}}?version={{index . 0}}#integration" class="mt-4 inline-block text-sm font-medium text-brand-600 underline underline-offset-2 dark:text-brand-300">{{t "index.formats.zf26_link"}} {{index . 0}}</a>{{end}}
+        <!--before-2.6--></article>
       </div>
     </div>
   </section>
@@ -284,7 +291,54 @@
         <p class="mt-4 text-slate-600 dark:text-slate-400">{{t "index.int.text"}}</p>
       </div>
 
-      <div class="mt-10" data-tabs>
+      <!-- Version für die Beispiele (assets/app.js); die Liste kommt aus den Git-Tags des Validators -->
+      <div class="mt-10">
+        <div id="version-picker" class="flex flex-wrap items-end gap-x-4 gap-y-2" hidden>
+          <div class="w-full sm:w-72">
+            <label for="version" class="text-sm font-semibold text-slate-900 dark:text-white">{{t "index.ver.label"}}</label>
+            <select id="version" class="field mt-1.5" autocomplete="off">
+              <option value="latest" data-version="{{.Releases.Latest}}" selected>latest ({{.Releases.Latest}})</option>
+              <option value="main">main</option>
+              <optgroup label="{{attr "index.ver.group_stable"}}">
+{{- range .Releases.Stable}}
+                <option value="{{.}}">{{.}}</option>
+{{- end}}
+              </optgroup>
+{{- if .Releases.Pre}}
+              <optgroup label="{{attr "index.ver.group_pre"}}">
+{{- range .Releases.Pre}}
+                <option value="{{.}}">{{.}}</option>
+{{- end}}
+              </optgroup>
+{{- end}}
+            </select>
+          </div>
+          <a id="version-link" class="py-2 text-sm text-brand-600 underline underline-offset-2 dark:text-brand-300" rel="noopener" href="https://github.com/ExtremTechniker/einvoice-validator/releases/latest"></a>
+        </div>
+        <!-- Kurzwahl: X.Y.Z und X.Y.Z-rc.N wählen jeweils die neueste Version -->
+        <div role="group" class="mt-4 grid auto-rows-fr gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="{{attr "index.ver.tags"}}">
+          <button type="button" data-release="latest" data-version="latest" aria-pressed="true" class="card !p-4 flex cursor-pointer flex-col justify-start text-left hover:border-brand-300 aria-pressed:border-brand-500 aria-pressed:ring-1 aria-pressed:ring-brand-500 dark:hover:border-brand-700 dark:aria-pressed:border-brand-400 dark:aria-pressed:ring-brand-400">
+            <span class="block font-mono text-sm font-semibold text-slate-900 dark:text-white">latest</span>
+            <span class="mt-1 block text-sm">{{t "index.ver.latest"}}</span>
+          </button>
+          <button type="button" data-release="main" data-version="main" aria-pressed="false" class="card !p-4 flex cursor-pointer flex-col justify-start text-left hover:border-brand-300 aria-pressed:border-brand-500 aria-pressed:ring-1 aria-pressed:ring-brand-500 dark:hover:border-brand-700 dark:aria-pressed:border-brand-400 dark:aria-pressed:ring-brand-400">
+            <span class="block font-mono text-sm font-semibold text-slate-900 dark:text-white">main</span>
+            <span class="mt-1 block text-sm">{{t "index.ver.main"}}</span>
+          </button>
+          <button type="button" data-release="stable" data-version="{{.Releases.Latest}}" aria-pressed="false" class="card !p-4 flex cursor-pointer flex-col justify-start text-left hover:border-brand-300 aria-pressed:border-brand-500 aria-pressed:ring-1 aria-pressed:ring-brand-500 dark:hover:border-brand-700 dark:aria-pressed:border-brand-400 dark:aria-pressed:ring-brand-400">
+            <span class="block font-mono text-sm font-semibold text-slate-900 dark:text-white">X.Y.Z</span>
+            <span class="mt-1 block text-sm">{{t "index.ver.stable"}}</span>
+          </button>
+{{- with .Releases.Pre}}
+          <button type="button" data-release="pre" data-version="{{index . 0}}" aria-pressed="false" class="card !p-4 flex cursor-pointer flex-col justify-start text-left hover:border-brand-300 aria-pressed:border-brand-500 aria-pressed:ring-1 aria-pressed:ring-brand-500 dark:hover:border-brand-700 dark:aria-pressed:border-brand-400 dark:aria-pressed:ring-brand-400">
+            <span class="block font-mono text-sm font-semibold text-slate-900 dark:text-white">X.Y.Z-rc.N</span>
+            <span class="mt-1 block text-sm">{{t "index.ver.pre"}}</span>
+          </button>
+{{- end}}
+        </div>
+      </div>
+
+      <div class="mt-8" data-tabs>
         <div role="tablist" aria-label="{{attr "index.int.tabs"}}" class="inline-flex flex-wrap gap-1 rounded-xl bg-slate-200/70 p-1 dark:bg-slate-800/70">
           <button role="tab" class="tab" id="tab-docker" aria-controls="panel-docker" aria-selected="true">{{t "index.int.tab_docker"}}</button>
           <button role="tab" class="tab" id="tab-compose" aria-controls="panel-compose" aria-selected="false" tabindex="-1">Docker Compose</button>
@@ -327,7 +381,7 @@
             <p class="mt-2 text-sm leading-relaxed">{{t "index.int.cli_text1"}}</p>
             <p class="mt-3 text-sm leading-relaxed">{{t "index.int.cli_text2"}}</p>
           </div>
-<pre class="code"><code>{{t "index.code.cli"}}</code></pre>
+<pre class="code whitespace-pre-wrap wrap-anywhere"><code>{{t "index.code.cli"}}</code></pre>
         </div>
 
         <div role="tabpanel" id="panel-ci" aria-labelledby="tab-ci" class="mt-6 grid gap-6 lg:grid-cols-2" hidden>

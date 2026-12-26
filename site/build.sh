@@ -32,7 +32,12 @@ find "$out" -mindepth 1 -delete
 cp -R static/. "$out/"
 
 echo "pages (i18n)"
-(cd .. && go run ./tools/gensite -site site -out "site/$out")
+# Versions for the picker above the integration examples: all release tags,
+# newest first
+tags=$(git -C "$validator" tag --list 'v*' --sort=-v:refname)
+grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$' <<<"$tags" || {
+  echo "error: no release tags in validator/: git -C validator fetch --tags" >&2; exit 1; }
+(cd .. && go run ./tools/gensite -site site -out "site/$out" -tags "$tags")
 
 echo "fehlercodes"
 (cd .. && go run ./tools/genfehlercodes -rules validator/rules -src site/src/fehlercodes -out "site/$out")

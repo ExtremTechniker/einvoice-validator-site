@@ -20,6 +20,10 @@ git -C validator checkout vX.Y.Z
 git commit -m "Validator vX.Y.Z" validator && git push
 ```
 
+Die Versionsauswahl über den Beispielen („Einbindung“ auf der Startseite) entsteht beim Build aus den
+Git-Tags im Submodul (`gensite -tags`). Eine neue Vorabversion allein löst keinen Build aus; sie
+erscheint mit dem nächsten.
+
 Beispielrechnungen und Lizenztexte der Website kommen ebenfalls aus dem Submodul. Die angezeigte
 Version ist `<Version des Validators>-site.<Commit dieses Repositorys>`.
 

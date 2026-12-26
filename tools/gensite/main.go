@@ -26,6 +26,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -37,6 +38,7 @@ func main() {
 	out := flag.String("out", "site/dist", "Ausgabeverzeichnis")
 	strict := flag.Bool("strict", false, "fehlende Übersetzungen sind ein Fehler")
 	verbose := flag.Bool("v", false, "fehlende Übersetzungen einzeln auflisten")
+	tags := flag.String("tags", "", "Git-Tags des Validators, neueste zuerst, durch Leerraum getrennt (Versionsauswahl der Beispiele)")
 	index := flag.Bool("sitemap-index", false, "nur den Sitemap-Index sitemap.xml über alle sitemap-*.xml in -out schreiben")
 	flag.Parse()
 
@@ -47,6 +49,7 @@ func main() {
 			return
 		}
 	} else if err == nil {
+		s.Releases = ParseReleases(*tags)
 		err = s.Build(*out)
 	}
 	if err != nil {
@@ -137,8 +140,42 @@ func (s *Site) Translated(p Page, code string) bool {
 	return ok
 }
 
+// Releases are the versions of the validator (without v), newest first.
+type Releases struct {
+	Stable []string // 1.1.1
+	Pre    []string // 1.2.0-rc.2
+}
+
+// Latest is the version the image tag "latest" points to.
+func (r Releases) Latest() string {
+	if len(r.Stable) == 0 {
+		return ""
+	}
+	return r.Stable[0]
+}
+
+var releaseTag = regexp.MustCompile(`^v(\d+\.\d+\.\d+)(-[0-9A-Za-z.-]+)?$`)
+
+// ParseReleases reads git tags (vX.Y.Z, vX.Y.Z-rc.N) separated by white
+// space and keeps their order; other tags are ignored.
+func ParseReleases(tags string) Releases {
+	var r Releases
+	for _, tag := range strings.Fields(tags) {
+		m := releaseTag.FindStringSubmatch(tag)
+		switch {
+		case m == nil:
+		case m[2] == "":
+			r.Stable = append(r.Stable, m[1])
+		default:
+			r.Pre = append(r.Pre, m[1]+m[2])
+		}
+	}
+	return r
+}
+
 type Site struct {
 	Dir      string
+	Releases Releases
 	Config   Config
 	Messages map[string]map[string]string // Sprache → Schlüssel → Text
 	used     map[string]map[string]bool   // Sprache → fehlende Schlüssel, die benutzt wurden
@@ -263,6 +300,7 @@ type Data struct {
 	Pages      []Page      // alle Seiten (für sw.js)
 	Alternates []Alternate // alle Sprachen (Seite oder deren Startseite)
 	BaseURL    string
+	Releases   Releases // Versionen des Validators
 }
 
 func (s *Site) alternates(p Page, cur Language) []Alternate {
@@ -367,7 +405,7 @@ func (s *Site) Build(out string) error {
 				continue
 			}
 			d := &Data{Lang: l, Default: def, Languages: s.Config.Languages, Page: p, Pages: s.Config.Pages,
-				Path: l.URL(p.URLPath()), Alternates: s.alternates(p, l), BaseURL: s.Config.BaseURL}
+				Path: l.URL(p.URLPath()), Alternates: s.alternates(p, l), BaseURL: s.Config.BaseURL, Releases: s.Releases}
 			d.Canonical = d.Path
 			if !s.Translated(p, l.Code) {
 				d.Canonical = def.URL(p.URLPath())
