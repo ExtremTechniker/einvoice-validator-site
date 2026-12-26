@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>ZUGFeRD-Validator: ZUGFeRD-Rechnung online prüfen, kostenlos</title>
+<title>ZUGFeRD-Validator: ZUGFeRD kostenlos online prüfen</title>
 <meta name="description" content="ZUGFeRD-Rechnung kostenlos online prüfen: PDF oder XML, alle Profile von MINIMUM bis EXTENDED, mit den offiziellen FeRD-Regeln. Im Browser, ohne Upload und ohne Anmeldung.">
 <link rel="canonical" href="https://xn--rechnungsprfer-qsb.eu/zugferd-validator.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -31,7 +31,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "name": "ZUGFeRD-Validator: ZUGFeRD-Rechnung online prüfen, kostenlos",
+      "name": "ZUGFeRD-Validator: ZUGFeRD kostenlos online prüfen",
       "url": "https://xn--rechnungsprfer-qsb.eu/zugferd-validator.html",
       "inLanguage": "de-DE",
       "dateModified": "__DATE:zugferd-validator.html__",
@@ -130,7 +130,7 @@
 <div class="container-page pt-12 sm:pt-16">
 <article class="prose-rule">
   <p class="eyebrow">ZUGFeRD &amp; Factur-X</p>
-  <h1>ZUGFeRD-Validator: ZUGFeRD-Rechnung online prüfen</h1>
+  <h1>ZUGFeRD-Validator: ZUGFeRD-Rechnung kostenlos online prüfen</h1>
   <p class="lead">Prüfen Sie <strong>ZUGFeRD</strong>- und <strong>Factur-X</strong>-Rechnungen als PDF oder XML gegen die offiziellen Regeln des FeRD, in allen Profilen von MINIMUM bis EXTENDED. Kostenlos, ohne Anmeldung und ohne Tageslimit, und die Rechnung verlässt Ihren Rechner nicht.</p>
   <p><a href="#pruefen" class="btn-primary">ZUGFeRD-Rechnung prüfen</a></p>
 </article>
@@ -147,6 +147,14 @@
 </section>
 <div class="container-page py-12 sm:py-16">
 <article class="prose-rule">
+  <h2>ZUGFeRD prüfen: so geht es</h2>
+  <ol>
+    <li><strong>PDF wählen:</strong> die ZUGFeRD-PDF oben in das Feld ziehen, so wie sie per E-Mail kam. Die eingebettete XML findet der Validator selbst.</li>
+    <li><strong>Profil ansehen:</strong> Der Bericht nennt das erkannte Profil. MINIMUM und BASIC&nbsp;WL können fehlerfrei sein und gelten trotzdem nicht als E-Rechnung.</li>
+    <li><strong>Empfehlung lesen:</strong> Bei „ablehnen“ steht zu jeder verletzten Regel der Code und das betroffene Feld; was zu tun ist, erklären die <a href="/fehlercodes/">Fehlercodes</a>.</li>
+  </ol>
+  <p>Wichtig: Nicht die Ausgabe eines PDF-Druckers prüfen. Wer eine ZUGFeRD-Rechnung öffnet und neu als PDF druckt oder speichert, verliert dabei meist die eingebettete XML.</p>
+
   <h2>Was ist ZUGFeRD?</h2>
   <p>ZUGFeRD steht für „Zentraler User Guide des Forums elektronische Rechnung Deutschland“. Das Forum (FeRD, bei der AWV e.V.) hat damit ein hybrides Rechnungsformat geschaffen: eine PDF, die wie eine gewöhnliche Rechnung aussieht, mit einer eingebetteten XML-Datei, die Software direkt einlesen kann. In Frankreich heißt dasselbe Format Factur-X. Nach Auffassung des Bundesfinanzministeriums gilt eine ZUGFeRD-Rechnung ab Profil BASIC in Deutschland als E-Rechnung.</p>
   <p><strong>Woran erkennen Sie eine ZUGFeRD-Rechnung?</strong> Von außen gar nicht, denn die PDF sieht aus wie jede andere. Im PDF-Reader zeigt die Anlagen-Leiste (Büroklammer) eine Datei wie <code>factur-x.xml</code> oder <code>zugferd-invoice.xml</code>. Einfacher: die PDF oben in den Validator ziehen. Findet er keine XML, ist es keine ZUGFeRD-Rechnung. Wie die eingebettete XML aussieht, zeigt das <a href="/e-rechnung-beispiel.html">E-Rechnung-Beispiel</a>.</p>

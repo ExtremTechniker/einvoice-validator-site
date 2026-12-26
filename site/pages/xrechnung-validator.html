@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>XRechnung-Validator: XRechnung online prüfen und validieren</title>
+<title>XRechnung-Validator: XRechnung kostenlos online prüfen</title>
 <meta name="description" content="XRechnung kostenlos online validieren: XRechnung 3.0.2 in UBL und CII, mit den offiziellen KoSIT-Regeln und demselben Prüfbericht wie der KoSIT-Validator. Im Browser, ohne Upload.">
 <link rel="canonical" href="https://xn--rechnungsprfer-qsb.eu/xrechnung-validator.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -31,7 +31,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "name": "XRechnung-Validator: XRechnung online prüfen und validieren",
+      "name": "XRechnung-Validator: XRechnung kostenlos online prüfen",
       "url": "https://xn--rechnungsprfer-qsb.eu/xrechnung-validator.html",
       "inLanguage": "de-DE",
       "dateModified": "__DATE:xrechnung-validator.html__",
@@ -130,7 +130,7 @@
 <div class="container-page pt-12 sm:pt-16">
 <article class="prose-rule">
   <p class="eyebrow">XRechnung 3.0</p>
-  <h1>XRechnung-Validator: XRechnung online prüfen</h1>
+  <h1>XRechnung-Validator: XRechnung kostenlos online prüfen</h1>
   <p class="lead">Validieren Sie <strong>XRechnungen</strong> in UBL und CII mit der offiziellen Prüfkonfiguration der KoSIT für XRechnung&nbsp;3.0.2. Der Prüfbericht entspricht dem des KoSIT-Validators (abgeglichen an 219 Testdokumenten), kostenlos und ohne Anmeldung, und die Datei bleibt auf Ihrem Gerät.</p>
   <p><a href="#pruefen" class="btn-primary">XRechnung prüfen</a></p>
 </article>
@@ -147,6 +147,14 @@
 </section>
 <div class="container-page py-12 sm:py-16">
 <article class="prose-rule">
+  <h2>XRechnung prüfen: so geht es</h2>
+  <ol>
+    <li><strong>Datei wählen:</strong> die XML-Datei der XRechnung oben in das Feld ziehen oder auswählen. Eine Anmeldung ist nicht nötig.</li>
+    <li><strong>Empfehlung lesen:</strong> „annehmen“ heißt, dass keine Regel mit der Stufe Fehler verletzt ist. Bei „ablehnen“ nennt der Bericht jede verletzte Regel mit Code und betroffenem Feld. Warnungen allein führen nicht zur Ablehnung.</li>
+    <li><strong>Fehler beheben:</strong> Zu jedem Code steht unter <a href="/fehlercodes/">Fehlercodes</a>, was fehlt und wie es richtig aussieht. Korrigiert wird in der Rechnungssoftware, danach die neue Datei noch einmal prüfen.</li>
+  </ol>
+  <p>Wer eine XRechnung <strong>empfängt</strong>, bittet bei „ablehnen“ den Aussteller um eine korrigierte Rechnung. Der Prüfbericht lässt sich als HTML-Datei herunterladen und mitschicken. Ob Leistung, Preise und Steuersatz inhaltlich stimmen, prüft kein Validator; das bleibt Aufgabe der Rechnungsprüfung.</p>
+
   <h2>Was ist eine XRechnung?</h2>
   <p>XRechnung ist der deutsche Standard für elektronische Rechnungen, herausgegeben von der Koordinierungsstelle für IT-Standards (KoSIT). Eine XRechnung ist eine reine XML-Datei, entweder in der Syntax UBL&nbsp;2.1 (Rechnung oder Gutschrift) oder UN/CEFACT CII&nbsp;D16B. Sie setzt die europäische Norm EN&nbsp;16931 um und ergänzt sie um deutsche Regeln (BR-DE), etwa die Pflicht zur Käuferreferenz. Viele öffentliche Auftraggeber verlangen sie für Rechnungen, zwischen Unternehmen ist sie eine von mehreren zulässigen Formen der E-Rechnung. Wie so eine Datei aussieht, zeigt das <a href="/e-rechnung-beispiel.html">E-Rechnung-Beispiel</a>.</p>
 
