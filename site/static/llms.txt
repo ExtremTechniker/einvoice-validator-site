@@ -40,6 +40,7 @@ Die Leitweg-ID adressiert E-Rechnungen an öffentliche Auftraggeber in Deutschla
 - [XRechnung-XML lesen und mit der Ansicht vergleichen: Expertenansicht des Viewers mit Quell-XML, Zeilennummern, BT-Nummer und XML-Pfad je Feld, Prüffehler an Zeile und Feld markiert](https://xn--rechnungsprfer-qsb.eu/xrechnung-xml-vergleichen.html)
 - [KoSIT-Validator online: Alternative ohne Java mit identischem Prüfbericht, dazu Download und Anleitung für das Original](https://xn--rechnungsprfer-qsb.eu/kosit-validator.html)
 - [ZUGFeRD-Validator: Profile, E-Rechnungspflicht, häufige Fehler, Prüfung im Browser](https://xn--rechnungsprfer-qsb.eu/zugferd-validator.html)
+- [ZUGFeRD 2.6 / Factur-X 1.10: gültig ab 4.1.2027, Änderungen gegenüber 2.5.2, strengere Regeln, Bruttopreise](https://xn--rechnungsprfer-qsb.eu/zugferd-2-6.html)
 - [XRechnung-Validator: Varianten (UBL, CII, Extension), typische BR-DE-Fehler, Prüfung im Browser](https://xn--rechnungsprfer-qsb.eu/xrechnung-validator.html)
 - [XRechnung oder ZUGFeRD: Unterschied, Vergleichstabelle, wann welches Format](https://xn--rechnungsprfer-qsb.eu/xrechnung-oder-zugferd.html)
 - [So sieht eine E-Rechnung aus: Beispielrechnung als XML und lesbar, Pflichtfelder mit BT-Nummern, XRechnung und ZUGFeRD erkennen](https://xn--rechnungsprfer-qsb.eu/e-rechnung-beispiel.html)
